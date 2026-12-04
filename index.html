@@ -1,32 +1,32 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#F5EDE1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1F1714" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ruang Uang"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{margin:0}html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Ruang Uang</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#EFE5D8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1C1013" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SGA Personal"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{margin:0}html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>SGA Personal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap">
 <style>
 /* Layout: satu kolom selebar HP, header bulan di atas, navigasi bawah tetap, lembar isian naik dari bawah. */
 :root{
-  --bg:#F5EDE1; --surface:#FFFCF6; --surface-2:#FAF3E8; --text:#5E4539; --muted:#7A6355;
-  --line:#E6D9C9; --accent:#9B5B60; --on-accent:#FFFCF6; --accent-text:#9B5B60;
-  --rose-soft:#F0DAD6; --rose:#C48A8C; --pos:#5F7152; --warn:#923A45; --scrim:rgba(70,48,40,.38);
+  --bg:#EFE5D8; --surface:#FBF6EE; --surface-2:#F4EADD; --text:#3E1A20; --muted:#7A5C5E;
+  --line:#DFD0BF; --accent:#5B1E29; --on-accent:#F7EEE2; --accent-text:#5B1E29;
+  --rose-soft:#E6D3C4; --rose:#B58288; --pos:#55684A; --warn:#B03A2E; --scrim:rgba(40,16,20,.40);
   --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --body:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#1F1714; --surface:#2A201C; --surface-2:#342823; --text:#F3E8DC; --muted:#BBA799;
-    --line:#43342E; --accent:#D9A1A3; --on-accent:#2B1B1B; --accent-text:#E5B3B4;
-    --rose-soft:#4A3434; --rose:#CF9496; --pos:#A9BC9B; --warn:#EFA3AA; --scrim:rgba(0,0,0,.55);
+    --bg:#1C1013; --surface:#2A181C; --surface-2:#351F24; --text:#F3E7DA; --muted:#C2A9A3;
+    --line:#47292F; --accent:#D6A3A4; --on-accent:#2A1216; --accent-text:#E2B5B3;
+    --rose-soft:#4A2830; --rose:#C98E92; --pos:#A9BC9B; --warn:#F0A59B; --scrim:rgba(0,0,0,.55);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#1F1714; --surface:#2A201C; --surface-2:#342823; --text:#F3E8DC; --muted:#BBA799;
-  --line:#43342E; --accent:#D9A1A3; --on-accent:#2B1B1B; --accent-text:#E5B3B4;
-  --rose-soft:#4A3434; --rose:#CF9496; --pos:#A9BC9B; --warn:#EFA3AA; --scrim:rgba(0,0,0,.55);
+  --bg:#1C1013; --surface:#2A181C; --surface-2:#351F24; --text:#F3E7DA; --muted:#C2A9A3;
+  --line:#47292F; --accent:#D6A3A4; --on-accent:#2A1216; --accent-text:#E2B5B3;
+  --rose-soft:#4A2830; --rose:#C98E92; --pos:#A9BC9B; --warn:#F0A59B; --scrim:rgba(0,0,0,.55);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -43,6 +43,9 @@ h1,h2,h3,p{margin:0}
 .top{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
 .brand{display:flex;align-items:center;justify-content:space-between}
 .logo{font-family:var(--display);font-weight:600;font-size:28px;letter-spacing:.01em;line-height:1}
+.brandmark{margin:0;display:inline-flex;flex-direction:column;align-items:center;gap:4px;line-height:1;color:var(--accent-text)}
+.bm-main{font-family:var(--display);font-weight:600;font-size:31px;letter-spacing:.18em;padding-left:.18em}
+.bm-sub{font-family:var(--body);font-weight:500;font-size:9px;letter-spacing:.46em;padding-left:.46em;text-transform:uppercase;color:var(--muted)}
 .iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
 .iconbtn svg{width:20px;height:20px}
 .monthbar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
@@ -208,7 +211,7 @@ var DEFAULT_CATS=["Makanan dan jajanan","Kebutuhan sehari-hari","Makeup pribadi"
 var SRC_DEFAULT=["Bisnis MUA","Pemberian keluarga","Pemasukan lainnya"];
 var MONTHS=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 var DAYS=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
-var TYPE_LABEL={out:"Pengeluaran",in:"Pemasukan",sv:"Tabungan"};
+var TYPE_LABEL={out:"Pengeluaran",in:"Pemasukan",sv:"Tabungan",wd:"Penarikan"};
 
 var ICON={
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>',
@@ -263,7 +266,7 @@ function normalize(raw){
   }
   if(Array.isArray(raw.tx)){
     raw.tx.forEach(function(t){
-      if(!t||["in","out","sv"].indexOf(t.type)<0)return;
+      if(!t||["in","out","sv","wd"].indexOf(t.type)<0)return;
       var a=Number(t.amount);
       if(!isFinite(a)||a<=0)return;
       if(!/^\d{4}-\d{2}-\d{2}$/.test(String(t.date)))return;
@@ -293,16 +296,20 @@ function budgetFor(k){
   return best!=null?state.budgets[best]:1000000;
 }
 function sums(k){
-  var inc=0,exp=0,sv=0,by={};
+  var inc=0,exp=0,sv=0,wd=0,by={};
   state.tx.forEach(function(t){
     if(t.date.slice(0,7)!==k)return;
     if(t.type==="in")inc+=t.amount;
     else if(t.type==="out"){exp+=t.amount;by[t.cat]=(by[t.cat]||0)+t.amount}
-    else sv+=t.amount;
+    else if(t.type==="sv")sv+=t.amount;
+    else if(t.type==="wd")wd+=t.amount;
   });
-  return {inc:inc,exp:exp,sv:sv,by:by};
+  return {inc:inc,exp:exp,sv:sv,wd:wd,by:by};
 }
-function totalSavings(){return state.tx.reduce(function(a,t){return a+(t.type==="sv"?t.amount:0)},0)}
+function totalDeposited(){return state.tx.reduce(function(a,t){return a+(t.type==="sv"?t.amount:0)},0)}
+function totalWithdrawn(){return state.tx.reduce(function(a,t){return a+(t.type==="wd"?t.amount:0)},0)}
+function totalSavings(){return totalDeposited()-totalWithdrawn()}
+function txName(t){return t.type==="out"?t.cat:t.type==="in"?t.source:t.type==="wd"?"Penarikan tabungan":"Transfer tabungan"}
 function sorted(list){return list.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:b.ts-a.ts})}
 function monthTx(k){return sorted(state.tx.filter(function(t){return t.date.slice(0,7)===k}))}
 function topCat(by){
@@ -333,7 +340,7 @@ function renderTop(){
   }
   var isNow=cur===realMonth;
   $("top").innerHTML=
-    '<div class="brand"><h1 class="logo">Ruang Uang</h1><button class="iconbtn" data-act="settings" aria-label="Pengaturan, cadangan dan kategori">'+ICON.gear+'</button></div>'+
+    '<div class="brand"><h1 class="brandmark"><span class="bm-main">SGA</span><span class="bm-sub">Personal</span></h1><button class="iconbtn" data-act="settings" aria-label="Pengaturan, cadangan dan kategori">'+ICON.gear+'</button></div>'+
     '<div class="monthbar"><button data-act="prev" aria-label="Bulan sebelumnya">'+ICON.back+'</button>'+
     '<div class="mlabel"><b>'+monthLabel(cur)+'</b><small>'+(isNow?"Bulan ini":cur<realMonth?"Arsip":"Mendatang")+'</small></div>'+
     '<button data-act="next" aria-label="Bulan berikutnya">'+ICON.fwd+'</button></div>';
@@ -348,10 +355,10 @@ function renderNav(){
 
 /* ---------- rows ---------- */
 function txRow(t,withDate){
-  var title=t.type==="out"?t.cat:t.type==="in"?t.source:"Transfer tabungan";
-  var icon=t.type==="in"?ICON.down:t.type==="out"?ICON.up:ICON.heart;
-  var sign=t.type==="in"?"+":t.type==="out"?"−":"";
-  var cls=t.type==="in"?"pos":t.type==="sv"?"rosec":"";
+  var title=txName(t);
+  var icon=t.type==="in"?ICON.down:t.type==="out"?ICON.up:t.type==="wd"?ICON.down:ICON.heart;
+  var sign=t.type==="in"?"+":(t.type==="out"||t.type==="wd")?"−":"";
+  var cls=t.type==="in"?"pos":(t.type==="sv"||t.type==="wd")?"rosec":"";
   var sub=[];
   if(withDate)sub.push(dayShort(t.date));
   if(t.note)sub.push(esc(t.note));
@@ -384,7 +391,7 @@ function viewHome(){
   h+='<div class="stack"><section class="card" aria-label="Ringkasan">'+
     '<div class="kv"><span>Pemasukan<small>Total pemasukan pribadi</small></span><b class="num pos">'+rp(s.inc)+'</b></div>'+
     '<div class="kv"><span>Pengeluaran<small>Total pengeluaran pribadi</small></span><b class="num">'+rp(s.exp)+'</b></div>'+
-    '<div class="kv"><span>Total tabungan<small>Akumulasi semua transfer</small></span><b class="num rosec">'+rp(totalSavings())+'</b></div></section>';
+    '<div class="kv"><span>Total tabungan<small>Saldo setelah dikurangi penarikan</small></span><b class="num rosec">'+rp(totalSavings())+'</b></div></section>';
   if(!list.length){
     h+='<div class="empty"><h3>Belum ada catatan</h3><p>Mulai dengan mencatat pengeluaran atau pemasukan pertamamu di '+monthLabel(cur)+'.</p>'+
       '<div class="row-actions" style="justify-content:center"><button class="btn primary" data-act="add" data-type="out">Catat pengeluaran</button>'+
@@ -398,7 +405,7 @@ function viewHome(){
 function viewHistory(){
   var all=monthTx(cur);
   var list=filter==="all"?all:all.filter(function(t){return t.type===filter});
-  var f=[["all","Semua"],["in","Pemasukan"],["out","Pengeluaran"],["sv","Tabungan"]];
+  var f=[["all","Semua"],["in","Pemasukan"],["out","Pengeluaran"],["sv","Tabungan"],["wd","Penarikan"]];
   var h='<div class="chips" role="group" aria-label="Saring jenis">'+f.map(function(x){
     return '<button class="chip" data-act="filter" data-v="'+x[0]+'" aria-pressed="'+(filter===x[0])+'">'+x[1]+'</button>';
   }).join("")+'</div><div class="stack">';
@@ -406,23 +413,29 @@ function viewHistory(){
   else h+='<div class="card">'+groupedList(list)+'</div><p class="hint">Ketuk transaksi untuk mengubah atau menghapus.</p>';
   return h+'</div>';
 }
+function savingsByMonth(list,key){
+  var out="",last="";
+  list.forEach(function(t){
+    var k=mkey(t.date);
+    if(k!==last){out+=(last?'</div>':'')+'<div class="day">'+monthLabel(k)+' · '+rp(sums(k)[key])+'</div><div class="list">';last=k}
+    out+=txRow(t,true);
+  });
+  return out+'</div>';
+}
 function viewSavings(){
-  var list=sorted(state.tx.filter(function(t){return t.type==="sv"}));
-  var s=sums(cur);
-  var h='<section class="sv-hero"><div class="eyebrow">Total tabungan</div><div class="big num rosec">'+rp(totalSavings())+'</div>'+
-    '<p class="hint">Bulan ini menabung <b class="num">'+rp(s.sv)+'</b>. Transfer tabungan tidak dihitung sebagai pengeluaran pribadi.</p>'+
-    '<div class="row-actions" style="margin-top:6px"><button class="btn primary" data-act="add" data-type="sv">Catat transfer</button></div></section><div class="stack">';
-  if(!list.length)h+='<div class="empty"><h3>Belum ada transfer</h3><p>Catat setiap kali kamu mengirim uang ke rekening tabungan.</p></div>';
-  else{
-    h+='<section><div class="sec-h"><h2>Riwayat transfer</h2></div><div class="card">';
-    var last="";
-    list.forEach(function(t){
-      var k=mkey(t.date);
-      if(k!==last){h+=(last?'</div>':'')+'<div class="day">'+monthLabel(k)+' · '+rp(sums(k).sv)+'</div><div class="list">';last=k}
-      h+=txRow(t,true);
-    });
-    h+='</div></div></section>';
-  }
+  var dep=sorted(state.tx.filter(function(t){return t.type==="sv"}));
+  var wds=sorted(state.tx.filter(function(t){return t.type==="wd"}));
+  var s=sums(cur),bal=totalSavings();
+  var h='<section class="sv-hero"><div class="eyebrow">Saldo tabungan</div><div class="big num '+(bal<0?'warn':'rosec')+'">'+rp(bal)+'</div>'+
+    '<p class="hint">Total ditabung <b class="num">'+rp(totalDeposited())+'</b> dikurangi total ditarik <b class="num">'+rp(totalWithdrawn())+'</b>.</p>'+
+    '<p class="hint">Bulan ini menabung <b class="num">'+rp(s.sv)+'</b> dan menarik <b class="num">'+rp(s.wd)+'</b>. Transfer dan penarikan tidak dihitung sebagai pengeluaran pribadi dan tidak mengubah anggaran bulanan.</p>'+
+    '<div class="row-actions" style="margin-top:6px"><button class="btn primary" data-act="add" data-type="sv">Catat transfer</button><button class="btn" data-act="add" data-type="wd">Tarik tabungan</button></div></section><div class="stack">';
+  if(!dep.length)h+='<div class="empty"><h3>Belum ada transfer</h3><p>Catat setiap kali kamu mengirim uang ke rekening tabungan.</p></div>';
+  else h+='<section><div class="sec-h"><h2>Riwayat transfer</h2></div><div class="card">'+savingsByMonth(dep,"sv")+'</div></section>';
+  h+='<section><div class="sec-h"><h2>Riwayat penarikan</h2></div>';
+  if(!wds.length)h+='<div class="empty"><p>Belum ada penarikan. Catat saat kamu mengambil uang dari tabungan.</p></div>';
+  else h+='<div class="card">'+savingsByMonth(wds,"wd")+'</div><p class="hint" style="margin-top:8px">Ketuk penarikan untuk mengubah atau menghapusnya. Saldo dihitung ulang otomatis.</p>';
+  h+='</section>';
   return h+'</div>';
 }
 function viewReport(){
@@ -435,7 +448,7 @@ function viewReport(){
     '<div class="kv"><span>Total pemasukan</span><b class="num pos">'+rp(s.inc)+'</b></div>'+
     '<div class="kv"><span>Total pengeluaran</span><b class="num">'+rp(s.exp)+'</b></div>'+
     '<div class="kv"><span>Sisa anggaran</span><b class="num '+(left<0?'warnc':'')+'">'+rp(left)+'</b></div>'+
-    '<div class="kv"><span>Tabungan bulan ini<small>Total akumulasi '+rp(totalSavings())+'</small></span><b class="num rosec">'+rp(s.sv)+'</b></div></section>';
+    '<div class="kv"><span>Tabungan bulan ini<small>Saldo tabungan '+rp(totalSavings())+'</small></span><b class="num rosec">'+rp(s.sv)+'</b></div></section>';
   h+='<section><div class="sec-h"><h2>Pengeluaran per kategori</h2></div>';
   if(!cats.length)h+='<div class="empty"><p>Belum ada pengeluaran di bulan ini.</p></div>';
   else{
@@ -539,15 +552,18 @@ function renderSheet(focus){
       '<p class="err" role="alert">'+esc(sheet.err)+'</p>'+
       '<div class="actions"><button class="btn primary" type="submit">Simpan anggaran</button></div></form></div>';
   }else{
-    var title=(sheet.edit?"Ubah ":"Catat ")+TYPE_LABEL[sheet.type].toLowerCase();
+    var title=sheet.type==="wd"?(sheet.edit?"Ubah penarikan":"Tarik tabungan"):(sheet.edit?"Ubah ":"Catat ")+TYPE_LABEL[sheet.type].toLowerCase();
     h+='<div class="sheet" role="dialog" aria-modal="true" aria-label="'+title+'"><form id="txForm" novalidate>'+
       '<div class="sheet-h"><h2>'+title+'</h2><button type="button" class="x" data-act="closeSheet" aria-label="Tutup">'+ICON.close+'</button></div>';
-    if(!sheet.edit){
+    if(!sheet.edit&&sheet.type!=="wd"){
       h+='<div class="seg" role="group" aria-label="Jenis catatan">'+["out","in","sv"].map(function(t){
         return '<button type="button" data-act="setType" data-v="'+t+'" aria-pressed="'+(sheet.type===t)+'">'+TYPE_LABEL[t]+'</button>';
       }).join("")+'</div>';
     }
     h+='<div class="field"><label for="fAmount">Jumlah</label><div class="money"><span>Rp</span><input id="fAmount" class="num" inputmode="numeric" autocomplete="off" placeholder="0" value="'+fmtAmountInput(sheet.amount)+'"></div></div>';
+    if(sheet.type==="wd"){
+      h+='<p class="hint">Saldo tabungan saat ini <b class="num">'+rp(totalSavings())+'</b>. Penarikan tidak dihitung sebagai pengeluaran dan tidak mengubah anggaran bulanan.</p>';
+    }
     if(sheet.type==="out"){
       h+='<div class="field"><span class="lbl">Kategori</span><div class="chips" role="group" aria-label="Kategori">'+allCats().map(function(c){
         return '<button type="button" class="chip" data-act="pickCat" data-v="'+esc(c)+'" aria-pressed="'+(sheet.cat===c)+'">'+esc(c)+'</button>';
@@ -557,8 +573,8 @@ function renderSheet(focus){
       h+='<div class="field"><label for="fSource">Sumber pemasukan</label><input type="text" id="fSource" list="srcList" maxlength="60" autocomplete="off" placeholder="Ketik sendiri, mis. Bisnis MUA" value="'+esc(sheet.source)+'">'+
         '<div class="chips">'+sourceSuggestions().map(function(c){return '<button type="button" class="chip" data-act="pickSource" data-v="'+esc(c)+'">'+esc(c)+'</button>'}).join("")+'</div></div>';
     }
-    h+='<div class="field"><label for="fDate">Tanggal</label><input type="date" id="fDate" value="'+esc(sheet.date)+'"></div>'+
-      '<div class="field"><label for="fNote">Catatan (opsional)</label><input type="text" id="fNote" maxlength="120" autocomplete="off" placeholder="'+(sheet.type==="sv"?"Mis. ke rekening tabungan":"Tambahan keterangan")+'" value="'+esc(sheet.note)+'"></div>'+
+    h+='<div class="field"><label for="fDate">'+(sheet.type==="wd"?"Tanggal penarikan":"Tanggal")+'</label><input type="date" id="fDate" value="'+esc(sheet.date)+'"></div>'+
+      '<div class="field"><label for="fNote">'+(sheet.type==="wd"?"Keterangan atau tujuan penarikan":"Catatan (opsional)")+'</label><input type="text" id="fNote" maxlength="120" autocomplete="off" placeholder="'+(sheet.type==="wd"?"Mis. biaya kuliah":sheet.type==="sv"?"Mis. ke rekening tabungan":"Tambahan keterangan")+'" value="'+esc(sheet.note)+'"></div>'+
       '<p class="err" role="alert">'+esc(sheet.err)+'</p>'+
       '<div class="actions">'+(sheet.edit?(sheet.confirm?'<button type="button" class="btn danger" data-act="del">Ya, hapus</button><button type="button" class="btn ghost" data-act="cancelDel">Batal</button>':'<button type="button" class="btn danger" data-act="confirmDel">Hapus</button>'):'')+
       '<button class="btn primary" type="submit">Simpan</button></div></form></div>';
@@ -573,6 +589,12 @@ function saveTx(){
   var amt=Number(sheet.amount);
   if(!amt||amt<=0){sheet.err="Isi jumlah lebih dari nol.";return renderSheet(true)}
   if(!/^\d{4}-\d{2}-\d{2}$/.test(sheet.date||"")){sheet.err="Pilih tanggal transaksi.";return renderSheet(false)}
+  if(sheet.type==="wd"){
+    if(!(sheet.note||"").trim()){sheet.err="Isi keterangan atau tujuan penarikan.";renderSheet(false);setTimeout(function(){var n=$("fNote");if(n)n.focus()},30);return}
+    var avail=totalSavings();
+    if(sheet.edit)state.tx.forEach(function(t){if(t.id===sheet.id&&t.type==="wd")avail+=t.amount});
+    if(Math.round(amt)>avail){sheet.err="Penarikan melebihi saldo tabungan ("+rp(avail)+").";return renderSheet(true)}
+  }
   var src=(sheet.source||"").trim();
   if(sheet.type==="in"&&!src){sheet.err="Isi sumber pemasukan, misalnya Bisnis MUA.";return renderSheet(false),setTimeout(function(){var s=$("fSource");if(s)s.focus()},30)}
   var rec={type:sheet.type,amount:Math.round(amt),date:sheet.date,cat:sheet.type==="out"?sheet.cat:"",source:sheet.type==="in"?src:"",note:(sheet.note||"").trim()};
@@ -596,9 +618,9 @@ function delTx(){
 /* ---------- export / backup ---------- */
 function reportText(){
   var b=budgetFor(cur),s=sums(cur),top=topCat(s.by),list=monthTx(cur).slice().reverse();
-  var L=["RUANG UANG — Laporan "+monthLabel(cur),"",
+  var L=["SGA PERSONAL — Laporan "+monthLabel(cur),"",
     "Anggaran: "+rp(b),"Total pemasukan: "+rp(s.inc),"Total pengeluaran: "+rp(s.exp),"Sisa anggaran: "+rp(b-s.exp),
-    "Tabungan bulan ini: "+rp(s.sv),"Total tabungan (akumulasi): "+rp(totalSavings()),"","Pengeluaran per kategori:"];
+    "Tabungan bulan ini: "+rp(s.sv),"Saldo tabungan: "+rp(totalSavings()),"","Pengeluaran per kategori:"];
   var cats=Object.keys(s.by).sort(function(a,c){return s.by[c]-s.by[a]});
   if(!cats.length)L.push("- (belum ada)");
   cats.forEach(function(c){L.push("- "+c+": "+rp(s.by[c])+" ("+Math.round(s.by[c]/s.exp*100)+"%)")});
@@ -606,7 +628,7 @@ function reportText(){
   L.push("","Riwayat transaksi:");
   if(!list.length)L.push("- (belum ada)");
   list.forEach(function(t){
-    var nm=t.type==="out"?t.cat:t.type==="in"?t.source:"Transfer tabungan";
+    var nm=txName(t);
     L.push(dayFull(t.date)+" | "+TYPE_LABEL[t.type]+" | "+nm+" | "+rp(t.amount)+(t.note?" | "+t.note:""));
   });
   return L.join("\n");
@@ -615,7 +637,7 @@ function csvText(){
   function q(v){return '"'+String(v).replace(/"/g,'""')+'"'}
   var rows=[["Tanggal","Jenis","Kategori/Sumber","Jumlah","Catatan"].map(q).join(",")];
   monthTx(cur).slice().reverse().forEach(function(t){
-    rows.push([t.date,TYPE_LABEL[t.type],t.type==="out"?t.cat:t.type==="in"?t.source:"Tabungan",t.amount,t.note].map(q).join(","));
+    rows.push([t.date,TYPE_LABEL[t.type],t.type==="out"?t.cat:t.type==="in"?t.source:t.type==="wd"?"Penarikan tabungan":"Tabungan",t.amount,t.note].map(q).join(","));
   });
   return rows.join("\n");
 }
@@ -628,7 +650,7 @@ function copyTo(boxId,text,okMsg){
   }catch(e){fail()}
 }
 function backupJson(){
-  return JSON.stringify({app:"RuangUang",version:1,exportedAt:new Date().toISOString(),data:state});
+  return JSON.stringify({app:"SGAPersonal",version:1,exportedAt:new Date().toISOString(),data:state});
 }
 var pendingRestore=null;
 function doRestore(){
@@ -673,7 +695,8 @@ function sampleData(){
       ["out",50000,16,"Pulsa dan paket data","",""],
       ["out",90000,19,"Transportasi","","Bensin dan parkir"],
       ["out",75000,24,"Lainnya","","Kado teman"],
-      ["sv",200000,10,"","","Ke rekening tabungan"]
+      ["sv",200000,10,"","","Ke rekening tabungan"],
+      ["wd",150000,20,"","","Biaya kuliah"]
     ]},
     { budget:null, rows:[
       ["in",1500000,1,"","Bisnis MUA","Klien engagement"],

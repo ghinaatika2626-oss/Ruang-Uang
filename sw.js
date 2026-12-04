@@ -1,5 +1,5 @@
 /* Ruang Uang: menyimpan file inti agar aplikasi bisa dibuka tanpa internet. */
-var CACHE = "ruang-uang-v1";
+var CACHE = "sga-personal-v3";
 var CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {

@@ -161,6 +161,9 @@ input[type=file]{padding:10px 14px;height:auto}
 .x svg{width:16px;height:16px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface-2);border-radius:999px;padding:4px}
 .seg button{min-height:38px;border-radius:999px;font-size:14px;color:var(--muted)}
+.seg.two{grid-template-columns:repeat(2,1fr);border-radius:22px}
+.seg.two button{padding:6px 8px;line-height:1.2}
+.tag{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--accent-text);font-size:11px;font-weight:500;line-height:1.5;white-space:nowrap;vertical-align:middle}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:500}
 .field{display:flex;flex-direction:column;gap:6px}
 .field>label,.lbl{font-size:13px;color:var(--muted)}
@@ -207,7 +210,7 @@ document.addEventListener("wheel",function(e){if(e.ctrlKey)e.preventDefault()},{
 (function(){
 "use strict";
 var KEY="ruangUang.v1";
-var DEFAULT_CATS=["Makanan dan jajanan","Kebutuhan sehari-hari","Makeup pribadi","Skincare dan body care","Pulsa dan paket data","Transportasi","Lainnya"];
+var DEFAULT_CATS=["Makanan dan jajanan","Kebutuhan sehari-hari","Makeup pribadi","Skincare dan body care","Pulsa dan paket data","Transportasi","Olahraga/Fitness","Lainnya"];
 var SRC_DEFAULT=["Bisnis MUA","Pemberian keluarga","Pemasukan lainnya"];
 var MONTHS=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 var DAYS=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
@@ -272,7 +275,7 @@ function normalize(raw){
       if(!/^\d{4}-\d{2}-\d{2}$/.test(String(t.date)))return;
       s.tx.push({id:String(t.id||uid()),type:t.type,amount:Math.round(a),date:t.date,
         cat:String(t.cat||"").slice(0,40),source:String(t.source||"").slice(0,60),
-        note:String(t.note||"").slice(0,120),ts:Number(t.ts)||Date.now(),sample:!!t.sample});
+        note:String(t.note||"").slice(0,120),ts:Number(t.ts)||Date.now(),sample:!!t.sample,ob:t.type==="out"&&t.ob===true});
     });
   }
   return s;
@@ -296,15 +299,15 @@ function budgetFor(k){
   return best!=null?state.budgets[best]:1000000;
 }
 function sums(k){
-  var inc=0,exp=0,sv=0,wd=0,by={};
+  var inc=0,exp=0,expOut=0,sv=0,wd=0,by={};
   state.tx.forEach(function(t){
     if(t.date.slice(0,7)!==k)return;
     if(t.type==="in")inc+=t.amount;
-    else if(t.type==="out"){exp+=t.amount;by[t.cat]=(by[t.cat]||0)+t.amount}
+    else if(t.type==="out"){if(t.ob)expOut+=t.amount;else exp+=t.amount;by[t.cat]=(by[t.cat]||0)+t.amount}
     else if(t.type==="sv")sv+=t.amount;
     else if(t.type==="wd")wd+=t.amount;
   });
-  return {inc:inc,exp:exp,sv:sv,wd:wd,by:by};
+  return {inc:inc,exp:exp,expOut:expOut,expAll:exp+expOut,sv:sv,wd:wd,by:by};
 }
 function totalDeposited(){return state.tx.reduce(function(a,t){return a+(t.type==="sv"?t.amount:0)},0)}
 function totalWithdrawn(){return state.tx.reduce(function(a,t){return a+(t.type==="wd"?t.amount:0)},0)}
@@ -364,7 +367,7 @@ function txRow(t,withDate){
   if(t.note)sub.push(esc(t.note));
   return '<button class="tx" data-act="edit" data-id="'+esc(t.id)+'" aria-label="Ubah '+esc(title)+'">'+
     '<span class="ico '+(t.type==="in"?"in":"")+'">'+icon+'</span>'+
-    '<span class="mid"><div class="t">'+esc(title)+(t.sample?' <small class="hint">(contoh)</small>':'')+'</div>'+(sub.length?'<div class="s">'+sub.join(" · ")+'</div>':'')+'</span>'+
+    '<span class="mid"><div class="t">'+esc(title)+(t.type==="out"&&t.ob?' <span class="tag">Di Luar Budget</span>':'')+(t.sample?' <small class="hint">(contoh)</small>':'')+'</div>'+(sub.length?'<div class="s">'+sub.join(" · ")+'</div>':'')+'</span>'+
     '<span class="a num '+cls+'">'+sign+rp(t.amount)+'</span></button>';
 }
 function groupedList(list){
@@ -390,7 +393,7 @@ function viewHome(){
     '<button class="link num" data-act="editBudget">Anggaran '+rp(b)+' · Ubah</button></div></section>';
   h+='<div class="stack"><section class="card" aria-label="Ringkasan">'+
     '<div class="kv"><span>Pemasukan<small>Total pemasukan pribadi</small></span><b class="num pos">'+rp(s.inc)+'</b></div>'+
-    '<div class="kv"><span>Pengeluaran<small>Total pengeluaran pribadi</small></span><b class="num">'+rp(s.exp)+'</b></div>'+
+    '<div class="kv"><span>Pengeluaran<small>Dari budget bulanan</small></span><b class="num">'+rp(s.exp)+'</b></div>'+(s.expOut>0?'<div class="kv"><span>Di luar budget<small>Tidak mengurangi budget bulanan</small></span><b class="num">'+rp(s.expOut)+'</b></div>':'')+
     '<div class="kv"><span>Total tabungan<small>Saldo setelah dikurangi penarikan</small></span><b class="num rosec">'+rp(totalSavings())+'</b></div></section>';
   if(!list.length){
     h+='<div class="empty"><h3>Belum ada catatan</h3><p>Mulai dengan mencatat pengeluaran atau pemasukan pertamamu di '+monthLabel(cur)+'.</p>'+
@@ -404,8 +407,8 @@ function viewHome(){
 }
 function viewHistory(){
   var all=monthTx(cur);
-  var list=filter==="all"?all:all.filter(function(t){return t.type===filter});
-  var f=[["all","Semua"],["in","Pemasukan"],["out","Pengeluaran"],["sv","Tabungan"],["wd","Penarikan"]];
+  var list=filter==="all"?all:filter==="ob"?all.filter(function(t){return t.type==="out"&&t.ob}):all.filter(function(t){return t.type===filter});
+  var f=[["all","Semua"],["in","Pemasukan"],["out","Pengeluaran"],["ob","Di Luar Budget"],["sv","Tabungan"],["wd","Penarikan"]];
   var h='<div class="chips" role="group" aria-label="Saring jenis">'+f.map(function(x){
     return '<button class="chip" data-act="filter" data-v="'+x[0]+'" aria-pressed="'+(filter===x[0])+'">'+x[1]+'</button>';
   }).join("")+'</div><div class="stack">';
@@ -446,15 +449,17 @@ function viewReport(){
   h+='<section class="card" aria-label="Ringkasan bulan">'+
     '<div class="kv"><span>Anggaran</span><b class="num">'+rp(b)+'</b></div>'+
     '<div class="kv"><span>Total pemasukan</span><b class="num pos">'+rp(s.inc)+'</b></div>'+
-    '<div class="kv"><span>Total pengeluaran</span><b class="num">'+rp(s.exp)+'</b></div>'+
+    '<div class="kv"><span>Pengeluaran dari budget</span><b class="num">'+rp(s.exp)+'</b></div>'+
+    '<div class="kv"><span>Pengeluaran di luar budget<small>Tidak mengurangi budget bulanan</small></span><b class="num">'+rp(s.expOut)+'</b></div>'+
+    '<div class="kv"><span>Total seluruh pengeluaran</span><b class="num">'+rp(s.expAll)+'</b></div>'+
     '<div class="kv"><span>Sisa anggaran</span><b class="num '+(left<0?'warnc':'')+'">'+rp(left)+'</b></div>'+
     '<div class="kv"><span>Tabungan bulan ini<small>Saldo tabungan '+rp(totalSavings())+'</small></span><b class="num rosec">'+rp(s.sv)+'</b></div></section>';
   h+='<section><div class="sec-h"><h2>Pengeluaran per kategori</h2></div>';
   if(!cats.length)h+='<div class="empty"><p>Belum ada pengeluaran di bulan ini.</p></div>';
   else{
-    h+='<div class="callout"><span class="eyebrow">Kategori paling boros</span><b>'+esc(top)+'</b><span class="num hint">'+rp(s.by[top])+' · '+Math.round(s.by[top]/s.exp*100)+'% dari pengeluaran</span></div>'+
+    h+='<div class="callout"><span class="eyebrow">Kategori paling boros</span><b>'+esc(top)+'</b><span class="num hint">'+rp(s.by[top])+' · '+Math.round(s.by[top]/s.expAll*100)+'% dari seluruh pengeluaran</span></div>'+
       '<div class="card" style="margin-top:12px">'+cats.map(function(c){
-        var p=Math.round(s.by[c]/s.exp*100);
+        var p=Math.round(s.by[c]/s.expAll*100);
         return '<div class="catrow"><div class="l"><span>'+esc(c)+'</span><b class="num">'+rp(s.by[c])+'</b></div>'+
           '<div class="catbar"><i style="width:'+p+'%"></i></div><div class="hint num">'+p+'%</div></div>';
       }).join("")+'</div>';
@@ -478,7 +483,7 @@ function archiveRows(){
   return Object.keys(set).sort().reverse().map(function(k){
     var s=sums(k);
     return '<button class="arch'+(k===cur?' now':'')+'" data-act="gotoMonth" data-month="'+k+'"><span class="mid"><div class="t">'+monthLabel(k)+(k===cur?' · dibuka':'')+'</div>'+
-      '<div class="s num">Masuk '+rp(s.inc)+' · Keluar '+rp(s.exp)+' · Tabung '+rp(s.sv)+'</div></span>'+ICON.fwd+'</button>';
+      '<div class="s num">Masuk '+rp(s.inc)+' · Keluar '+rp(s.expAll)+' · Tabung '+rp(s.sv)+'</div></span>'+ICON.fwd+'</button>';
   }).join("");
 }
 function viewSettings(){
@@ -516,8 +521,8 @@ function render(resetScroll){
 function openTxSheet(type,t){
   var cats=allCats();
   var defDate=cur===realMonth?todayStr():cur+"-01";
-  sheet=t?{kind:"tx",edit:true,id:t.id,type:t.type,amount:String(t.amount),cat:t.cat||cats[0],source:t.source||"",date:t.date,note:t.note||"",err:"",confirm:false}
-         :{kind:"tx",edit:false,id:null,type:type||"out",amount:"",cat:cats[0],source:"",date:defDate,note:"",err:"",confirm:false};
+  sheet=t?{kind:"tx",edit:true,id:t.id,type:t.type,amount:String(t.amount),cat:t.cat||cats[0],source:t.source||"",date:t.date,note:t.note||"",ob:t.type==="out"&&t.ob===true,err:"",confirm:false}
+         :{kind:"tx",edit:false,id:null,type:type||"out",amount:"",cat:cats[0],source:"",date:defDate,note:"",ob:false,err:"",confirm:false};
   renderSheet(true);
 }
 function openBudgetSheet(){
@@ -565,6 +570,10 @@ function renderSheet(focus){
       h+='<p class="hint">Saldo tabungan saat ini <b class="num">'+rp(totalSavings())+'</b>. Penarikan tidak dihitung sebagai pengeluaran dan tidak mengubah anggaran bulanan.</p>';
     }
     if(sheet.type==="out"){
+      h+='<div class="field"><span class="lbl">Jenis pengeluaran</span><div class="seg two" role="group" aria-label="Jenis pengeluaran">'+
+        '<button type="button" data-act="setOb" data-v="0" aria-pressed="'+(!sheet.ob)+'">Dari budget bulanan</button>'+
+        '<button type="button" data-act="setOb" data-v="1" aria-pressed="'+(!!sheet.ob)+'">Di luar budget</button></div>'+
+        '<p class="hint">'+(sheet.ob?"Tidak mengurangi budget bulanan. Tetap tercatat di riwayat dan laporan.":"Mengurangi sisa budget bulan ini.")+'</p></div>';
       h+='<div class="field"><span class="lbl">Kategori</span><div class="chips" role="group" aria-label="Kategori">'+allCats().map(function(c){
         return '<button type="button" class="chip" data-act="pickCat" data-v="'+esc(c)+'" aria-pressed="'+(sheet.cat===c)+'">'+esc(c)+'</button>';
       }).join("")+'</div></div>';
@@ -597,9 +606,9 @@ function saveTx(){
   }
   var src=(sheet.source||"").trim();
   if(sheet.type==="in"&&!src){sheet.err="Isi sumber pemasukan, misalnya Bisnis MUA.";return renderSheet(false),setTimeout(function(){var s=$("fSource");if(s)s.focus()},30)}
-  var rec={type:sheet.type,amount:Math.round(amt),date:sheet.date,cat:sheet.type==="out"?sheet.cat:"",source:sheet.type==="in"?src:"",note:(sheet.note||"").trim()};
+  var rec={type:sheet.type,amount:Math.round(amt),date:sheet.date,cat:sheet.type==="out"?sheet.cat:"",source:sheet.type==="in"?src:"",note:(sheet.note||"").trim(),ob:sheet.type==="out"&&!!sheet.ob};
   if(sheet.edit){
-    state.tx.forEach(function(t){if(t.id===sheet.id){t.amount=rec.amount;t.date=rec.date;t.cat=rec.cat;t.source=rec.source;t.note=rec.note}});
+    state.tx.forEach(function(t){if(t.id===sheet.id){t.amount=rec.amount;t.date=rec.date;t.cat=rec.cat;t.source=rec.source;t.note=rec.note;t.ob=rec.ob}});
   }else{
     rec.id=uid();rec.ts=Date.now();state.tx.push(rec);
   }
@@ -619,25 +628,25 @@ function delTx(){
 function reportText(){
   var b=budgetFor(cur),s=sums(cur),top=topCat(s.by),list=monthTx(cur).slice().reverse();
   var L=["SGA PERSONAL — Laporan "+monthLabel(cur),"",
-    "Anggaran: "+rp(b),"Total pemasukan: "+rp(s.inc),"Total pengeluaran: "+rp(s.exp),"Sisa anggaran: "+rp(b-s.exp),
+    "Anggaran: "+rp(b),"Total pemasukan: "+rp(s.inc),"Pengeluaran dari budget: "+rp(s.exp),"Pengeluaran di luar budget: "+rp(s.expOut),"Total seluruh pengeluaran: "+rp(s.expAll),"Sisa anggaran: "+rp(b-s.exp),
     "Tabungan bulan ini: "+rp(s.sv),"Saldo tabungan: "+rp(totalSavings()),"","Pengeluaran per kategori:"];
   var cats=Object.keys(s.by).sort(function(a,c){return s.by[c]-s.by[a]});
   if(!cats.length)L.push("- (belum ada)");
-  cats.forEach(function(c){L.push("- "+c+": "+rp(s.by[c])+" ("+Math.round(s.by[c]/s.exp*100)+"%)")});
+  cats.forEach(function(c){L.push("- "+c+": "+rp(s.by[c])+" ("+Math.round(s.by[c]/s.expAll*100)+"%)")});
   if(top)L.push("","Kategori paling boros: "+top+" ("+rp(s.by[top])+")");
   L.push("","Riwayat transaksi:");
   if(!list.length)L.push("- (belum ada)");
   list.forEach(function(t){
     var nm=txName(t);
-    L.push(dayFull(t.date)+" | "+TYPE_LABEL[t.type]+" | "+nm+" | "+rp(t.amount)+(t.note?" | "+t.note:""));
+    L.push(dayFull(t.date)+" | "+TYPE_LABEL[t.type]+(t.type==="out"&&t.ob?" (Di Luar Budget)":"")+" | "+nm+" | "+rp(t.amount)+(t.note?" | "+t.note:""));
   });
   return L.join("\n");
 }
 function csvText(){
   function q(v){return '"'+String(v).replace(/"/g,'""')+'"'}
-  var rows=[["Tanggal","Jenis","Kategori/Sumber","Jumlah","Catatan"].map(q).join(",")];
+  var rows=[["Tanggal","Jenis","Sumber dana","Kategori/Sumber","Jumlah","Catatan"].map(q).join(",")];
   monthTx(cur).slice().reverse().forEach(function(t){
-    rows.push([t.date,TYPE_LABEL[t.type],t.type==="out"?t.cat:t.type==="in"?t.source:t.type==="wd"?"Penarikan tabungan":"Tabungan",t.amount,t.note].map(q).join(","));
+    rows.push([t.date,TYPE_LABEL[t.type],t.type==="out"?(t.ob?"Di luar budget":"Dari budget"):"",t.type==="out"?t.cat:t.type==="in"?t.source:t.type==="wd"?"Penarikan tabungan":"Tabungan",t.amount,t.note].map(q).join(","));
   });
   return rows.join("\n");
 }
@@ -701,6 +710,8 @@ function sampleData(){
     { budget:null, rows:[
       ["in",1500000,1,"","Bisnis MUA","Klien engagement"],
       ["in",300000,3,"","Pemberian keluarga",""],
+      ["in",300000,7,"","Pemberian pacar","Untuk member gym"],
+      ["out",250000,7,"Olahraga/Fitness","","Member gym dari uang pemberian pacar",true],
       ["out",32000,2,"Makanan dan jajanan","","Sarapan"],
       ["out",85000,4,"Kebutuhan sehari-hari","","Sabun dan tisu"],
       ["out",149000,6,"Skincare dan body care","","Serum"],
@@ -717,7 +728,7 @@ function sampleData(){
     var maxDay=k===realMonth?Math.max(1,todayDay):28;
     set.rows.forEach(function(r){
       n++;
-      state.tx.push({id:uid()+n,type:r[0],amount:r[1],date:k+"-"+pad(Math.min(r[2],maxDay)),cat:r[3],source:r[4],note:r[5],ts:Date.now()+n,sample:true});
+      state.tx.push({id:uid()+n,type:r[0],amount:r[1],date:k+"-"+pad(Math.min(r[2],maxDay)),cat:r[3],source:r[4],note:r[5],ob:r[6]===true,ts:Date.now()+n,sample:true});
     });
   });
   persist();
@@ -741,6 +752,7 @@ document.addEventListener("click",function(e){
       if(t)openTxSheet(null,t);break;
     case "editBudget":openBudgetSheet();break;
     case "closeSheet":closeSheet();break;
+    case "setOb":syncSheet();sheet.ob=el.getAttribute("data-v")==="1";renderSheet(false);break;
     case "setType":syncSheet();sheet.type=el.getAttribute("data-v");sheet.err="";renderSheet(true);break;
     case "pickCat":
       sheet.cat=el.getAttribute("data-v");
